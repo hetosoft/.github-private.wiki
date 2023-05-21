@@ -1,0 +1,208 @@
+EMISSAO_PROPRIA - Define o Campo Movimento.EMISSAO_PROPRIA
+
+TP_SERIE - Define a possibilidade de edição do campo Movimento.ID_SERIE
+> 0. Bloqueia
+> 1. Permite
+
+TP_NUMERACAO_GERADA - Define a possibilidade de edição do campo Movimento.NUMERO_DOCUMENTO
+> 0. Bloqueia
+> 1. Permite
+
+TP_SEQUENCIA - Define o modo de preenchimento do campo Movimento.NUMERO_DOCUMENTO
+> 0. Automático: Gera automaticamente o número baseado na tabela ID_GERAL ao salvar o movimento.
+> 1. Manual: Definido pelo Usuário.
+
+TP_JUSTIFICATIVA - Define a regra de Justificativa ao excluir o movimento, 
+> 1. Solicita um texto livre como justificativa da exclusão
+> 2. Solicita escolher um motivo pré-definido da tabela MOTIVOS_CANCELAMENTO (Where TP_CUPOM_ITEM in (0,1))
+
+NAO_EDITAR - Define o que é **BLOQUEADO** para edição após o movimento ser salvo
+> 0. Nada é bloqueado
+> 1. Tudo
+> 2. Produtos
+> 3. Pessoas
+> 4. Produtos + Pessoas
+
+TP_NAO_EDITAR_TIPOMOV - Define a possibilidade de edição do tipo de movimento.
+> 0. Permite
+> 1. Bloqueia
+
+FINALIZAR_AOSALVAR - Define a finalização automática do Movimento após Salvar
+> 1. Dispara o Método Finalizar automaticamente após salvar
+
+NAO_FINALIZAR - Define a possibilidade de Finalizar o Movimento.
+> 0. Permite
+> 1. Bloqueia
+
+NAO_PERM_CONSUMIDOR_P - Define a possibilidade de Salvar o Movimento **COM** Consumidor Padrão
+> 0. Permite
+> 1. Bloqueia
+
+NAO_PERM_SEMCPF_CNPJ - Define a possibilidade de Salvar o Movimento com uma pessoa **SEM** CPF/NAO_PERM_SEMCPF_CNPJ
+> 0. Permite
+> 1. Bloqueia
+
+NAO_PERM_PES_COM_IE - Define a possibilidade de Salvar o Movimento com Pessoa **COM** IE
+> 0. Permite
+> 1. Bloqueia
+
+NAO_PERM_PES_DIF_UF - Define a possibilidade de Salvar o Movimento com Pessoa **COM** a UF diferente a UF da Empresa do Movimento
+> 0. Permite
+> 1. Bloqueia
+
+ID_EMPRESA_ORIG_PDR - Define o campo Movimento.ID_EMPRESA ao Definir o Tipo de Movimento
+
+TP_EMPRESA_ORIG_DET - Define a visibilidade/disponibilidade do campo Movimento.ID_EMPRESA
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+TP_EMPRESA_DEST - Define o tipo do destinatário do movimento
+> 0. Empresa
+> 1. Pessoa
+
+ID_EMPRESA_DEST_PDR - Define o campo Movimento.ID_EMPRESA_DEST ao Definir o tipo de movimento
+
+TP_EMPRESA_DEST_DET - Define a visibilidade/disponibilidade do campo Movimento.ID_EMPRESA_DEST
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+ID_PESSOA_PDR - Define o campo Movimento.ID_PESSOA ao Definir o tipo de movimento
+
+TP_PESSOA_DET - Define a visibilidade/disponibilidade do campo Movimento.ID_PESSOA
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+EMPRESA_XEMPRESA - Define regra de validação se TP_EMPRESA_DEST = 0
+> 0. Empresa Destino deve ser Igual à Empresa Origem
+> 1. Empresa Destino deve ser Diferente da Empresa Origem
+
+TP_DT_EMISSAO - Define a visibilidade/disponibilidade do campo Movimento.DT_EMISSAO
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+TP_DT_EMI_EXCEDE_HOJE - Define a possibilidade do campo Movimento.DT_EMISSAO ser superior à Data Atual (Validação acontece ao editar)
+> 0. Bloqueia
+> 1. Permite
+
+TP_DT_ES - Define a visibilidade/disponibilidade do campo Movimento.DT_ES
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+DT_ES_LEGENDA - Define o label/caption do campo Movimento.DT_ES
+
+TP_DT_ES_PDR - Define a origem da data do campo Movimento.DT_ES ao iniciar o Movimento.
+> 1. Emissão
+> 2. Sistema
+
+DATA1_DIAS - Acrescenta dias ao campo Movimento.DT_ES após o mesmo ser inicializado com a data padrão
+ 
+TP_DT_ES_EXCEDE_HOJE - Define a possibilidade do campo Movimento.DT_ES ser superior à Data Atual (Validação acontece ao editar)
+> 0. Bloqueia
+> 1. Permite 
+
+TP_DT_OPC1 - Define a visibilidade/disponibilidade do campo Movimento.DT_OPC1
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+DT_OPC1_LEGENDA - Define o label/caption do campo Movimento.DT_OPC1
+
+TP_DT_OPC1_PDR - Define a origem da data do campo Movimento.DT_OPC1 ao iniciar o Movimento.
+> 1. Emissão
+> 2. Sistema
+
+DATA2_DIAS - Acrescenta dias ao campo Movimento.DT_OPC1 após o mesmo ser inicializado com a data padrão
+ 
+VALIDAR_DIAS_OP1 - Define a possibilidade de finalizar o movimento se o campo Movimento.DT_OPC1 for maior que a data atual
+> 0. Permite
+> 1. Bloqueia
+
+TP_DT_OPC2 - Define a visibilidade/disponibilidade do campo Movimento.DT_OPC2
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+DT_OPC2_LEGENDA - Define o label/caption do campo Movimento.DT_OPC2
+
+TP_DT_OPC2_PDR - Define a origem da data do campo Movimento.DT_OPC2 ao iniciar o Movimento.
+> 1. Emissão
+> 2. Sistema
+
+DATA3_DIAS - Acrescenta dias ao campo Movimento.DT_OPC2 após o mesmo ser inicializado com a data padrão 
+ 
+VALIDAR_DIAS_OP2 - Define a possibilidade de finalizar o movimento se o campo Movimento.DT_OPC2 for maior que a data atual
+> 0. Permite
+> 1. Bloqueia
+
+LG_FUNC1 - Define o label/caption do campo Movimento.ID_FUNCIONARIO_1
+
+TP_PESSOA1 - Define o Tipo Pessoa que poderá ser atribuído ao campo Movimento.ID_FUNCIONARIO_1
+> -1. Todos
+> 0. Cliente
+> 1. Fornecedor
+> 2. Fabricante
+> 3. Funcionário
+> 4. Transportadora
+> 5. Contador
+
+ID_FUNC1_PDR - Define o valor padrão do campo Movimento.ID_FUNCIONARIO_1 ao Definir o Tipo de Movimento
+
+TP_FUNC1_DET - Define a visibilidade/disponibilidade do campo Movimento.ID_FUNCIONARIO_1
+> 0. Mostra
+> 1. Edita (Obrigatório)
+> 2. Invisível
+> 3. Livre (Editável, mas não obrigatório)
+
+USUARIO_EMPESSOAS1 - Atribui o Vendedor vinculado ao Usuário do movimento ao campo Movimento.ID_FUNCIONARIO_1 (sobrepõe valor prévio)
+
+TP_VENDEDOR_MEMORIZAR - 
+> 1. Se TP_FUNC1_DET <> 2 AND ID_FUNC1_PDR não definido AND USUARIO_EMPESSOAS1 não definido, Aplicação deve ao salvar o movimento, armazenar o Movimento.ID_FUNCIONARIO_1 em uma Configuração Geral do Tipo **Usuário** para que seja recuperado na próxima vez que o movimento seja inicializado com o mesmo Tipo de Movimento
+
+PEDIR_PESSOA1_SALVAR -
+> 1. Na validação para Salvar, a Aplicação deve validar: SE TP_FUNC1_DET in (1, 3) AND Movimento.ID_FUNCIONARIO_1 = 0 ENTÃO deve abrir automaticamente a consulta para localizar a pessoa.
+
+TP_VENDEDOR_COMSENHA - 
+> 1. Ao definir manualmente Movimento.ID_FUNCIONARIO_1, a Aplicação deve validar: SE TP_PESSOA1 = 3 ENTÃO solicitar senha e validar com a senha do funcionário selecionado. SE a senha for válida ENTÃO atribuir valor ao Movimento.ID_FUNCIONARIO_1
+
+LG_FUNC2 - Define o label/caption do campo Movimento.ID_FUNCIONARIO_2
+
+TP_PESSOA2 - Define o Tipo Pessoa que poderá ser atribuído ao campo Movimento.ID_FUNCIONARIO_2
+> 0. Todos
+> 1. Cliente
+> 2. Fornecedor
+> 3. Fabricante
+> 4. Funcionário
+> 5. Transportadora
+> 6. Contador
+
+ID_FUNC2_PDR - Define o valor padrão do campo Movimento.ID_FUNCIONARIO_2 ao Definir o Tipo de Movimento
+
+TP_FUNC2_DET - Define a visibilidade/disponibilidade do campo Movimento.ID_FUNCIONARIO_2
+> 0. Mostra
+> 1. Edita (Obrigatório)
+> 2. Invisível
+> 3. Livre (Editável, mas não obrigatório)
+
+LG_FUNC3 - Define o label/caption do campo Movimento.ID_FUNCIONARIO_3
+
+TP_PESSOA3 - Define o Tipo Pessoa que poderá ser atribuído ao campo Movimento.ID_FUNCIONARIO_3
+> 0. Todos
+> 1. Cliente
+> 2. Fornecedor
+> 3. Fabricante
+> 4. Funcionário
+> 5. Transportadora
+> 6. Contador
+
+ID_FUNC3_PDR - Define o valor padrão do campo Movimento.ID_FUNCIONARIO_3 ao Definir o Tipo de Movimento
+
+TP_FUNC3_DET - Define a visibilidade/disponibilidade do campo Movimento.ID_FUNCIONARIO_3
+> 0. Mostra
+> 1. Edita (Obrigatório)
+> 2. Invisível
+> 3. Livre (Editável, mas não obrigatório)
