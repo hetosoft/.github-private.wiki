@@ -269,3 +269,123 @@ TP_CARGA_SO_CONFERIDO - Define a obrigatoriedade do campo Movimento.STATUS_CONFE
 > 1. Obriga
 
 ESPECIE_TRANSP - Define valor padrão ao campo MOVIMENTOS_TRANSP_VOL.ESPECIE_TRANSP ao inserir um novo registro
+
+TP_VL_SERV_DESCONTO - Define a disponibilidade dos campos Movimento.VL_SERV_DESCONTO e Movimento.VL_SERV_DESCONTO
+> 0. Ambos Desabilitados
+> 1. Ambos Habilitados
+> 2. Apenas Valor Habilitado
+> 3. Apenas % Habilitado
+
+TP_VL_SERV_ACRESCIMO - Define a disponibilidade dos campos Movimento.VL_SERV_ACRESCIMO e Movimento.VL_SERV_ACRESCIMO
+> 0. Ambos Desabilitados
+> 1. Ambos Habilitados
+> 2. Apenas Valor Habilitado
+> 3. Apenas % Habilitado
+
+TP_ATUALIZAR_CUSTO - Define a visibilidade dos campos Movimento.PC_PROD_CUSTO_DESC, Movimento.VL_PROD_CUSTO_DESC, Movimento.PC_PROD_CUSTO_ACRE, Movimento.VL_PROD_CUSTO_ACRE, Movimento.VL_PROD_CUSTO_SEG, Movimento.VL_PROD_CUSTO_FRETE, Movimento.TP_CUSTO_SEM_DES
+> 0. Oculta
+> 1. Exibe
+
+TP_PRECIFICACAO - Define a visibilidade da aba Precificação no Movimento
+> 0. Oculta
+> 1. Exibe
+
+ATUALIZAR_CUSTO_AUTO - Define o comportamento de atualização automática do custo dos produtos ao Finalizar um Movimento do tipo Compra ou Outros
+> 1. Abre o cadastro do produto de cada item do movimento. Quando o usuário Salva o Produto a tela é fechada automaticamente, segue para o próximo item.
+> 2. Abre o cadastro do produto de cada item do movimento. A tela deve ser fechada manualmente pelo usuário para seguir para o próximo item.
+> 3. Atualiza o custo sem abrir a tela de produtos ou aguardar confirmação do usuário.
+> 4. Realiza o procedimento 3, e após concluído, abre o cadastro de cada produto.
+
+TP_SOABACUSTOS_PROD - Define comportamentos de Atualização de Custos.
+> 1. Não atualiza os campos de custos da Tabela PRODUTOS, apenas da Tabela PRODUTO_CUSTOS
+> 2. Utiliza o estoque apenas da Empresa do Movimento para calcular a Média Ponderada (Qualquer valor diferente de 2, usa o Estoque Geral)
+
+TP_ITEM - Define o tipo de item a ser aceito no Movimento
+> 0. Somente Produto
+> 1. Somente Serviço
+> 2. Ambos
+
+TP_ITEM_BUSCA_PRECO - Define uma Base de Cálculo fixa para ser usada no campo MovItem.VL_UNITARIO do Item
+> Se algum valor for informado, ID_TABELA_PRECO não pode ser atribuído
+
+TP_ITEM_PROD_DET - Define a visibilidade/disponibilidade do campo MovItem.VL_UNITARIO se MovItem.TIPO = 0
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+TP_ITEM_SERV_DET- Define a visibilidade/disponibilidade do campo MovItem.VL_UNITARIO se MovItem.TIPO = 1
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+TP_DESCONTO_GERAL - Define a visibilidade de um campo Genérico para "% Desconto Geral" e outro para "Valor Desconto Geral"
+> 0. Oculta
+> 1. Mostra
+
+TP_ITEM_PROD_DESCONTO - Define a disponibilidade dos campos MovItem.VL_DESCONTO e MovItem.PC_DESCONTO se MovItem.TIPO = 0
+> 0. Ambos Desabilitados
+> 1. Ambos Habilitados
+> 2. Apenas Valor Habilitado
+> 3. Apenas % Habilitado
+
+TP_ITEM_PROD_ACRESCIMO - Define a disponibilidade dos campos MovItem.VL_DESCONTO e MovItem.PC_DESCONTO se MovItem.TIPO = 0
+> 0. Ambos Desabilitados
+> 1. Ambos Habilitados
+> 2. Apenas Valor Habilitado
+> 3. Apenas % Habilitado
+
+TP_ITEM_SERV_DESCONTO - Define a disponibilidade dos campos MovItem.VL_DESCONTO e MovItem.PC_DESCONTO se MovItem.TIPO = 1
+> 0. Ambos Desabilitados
+> 1. Ambos Habilitados
+> 2. Apenas Valor Habilitado
+> 3. Apenas % Habilitado
+
+TP_ITEM_SERV_ACRESCIMO - Define a disponibilidade dos campos MovItem.VL_DESCONTO e MovItem.PC_DESCONTO se MovItem.TIPO = 1
+> 0. Ambos Desabilitados
+> 1. Ambos Habilitados
+> 2. Apenas Valor Habilitado
+> 3. Apenas % Habilitado
+
+ID_TABELA_PRECO  - Define uma Tabela de Preço para ser usada no campo MovItem.VL_UNITARIO do Item
+> Se algum valor for informado, TP_ITEM_BUSCA_PRECO não pode ser atribuído
+
+TABELA_PRECO_OPCOES- Define a visibilidade/disponibilidade dos campos Movimento.ID_TABELA_PRECO
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+TP_CALCULAR_TABELA_PRECO - Define o comportamento do Cálculo das regras da Tabela de Preço em Movimento do Tipo Compra ou Outros
+> 0. Não aplica regras
+> 1. Aplica regras
+
+TP_AGRUPAR_NAOCALCULARPRECO - Define o comportamento do Cálculo das regras da Tabela de Preço se o Movimento for Agrupado
+> 0. Calcula
+> 1. Não Calcula
+
+TP_CLONAR_NAOCALCULARPRECO - Define o comportamento do Cálculo das regras da Tabela de Preço no momento que o movimento é Clonado
+> 0. Calcula
+> 1. Não Calcula
+
+TP_RECALCULAR_PRECO_MANUAL - Define o comportamento do Recálculo da Tabela de Preço se o campo MovItem.PRECO_VENDA_MANUAL > 0
+> 0. Não Recalcula
+> 1. Recalcula
+
+TP_RECALC_MANUAL_SO_PESSOA -  Define regras adicionais para o comportamento do Recálculo da Tabela de Preço, levando em consideração (TP_RECALCULAR_PRECO_MANUAL = 1 e o campo MovItem.PRECO_VENDA_MANUAL > 0 )
+> 0. Qualquer evento que disparar o Recálculo da Tabela de Preço irá Recalcular Itens com MovItem.PRECO_VENDA_MANUAL > 0
+> 1. Apenas o evento de alteração da Pessoa do Movimento, irá Recalcular Itens com MovItem.PRECO_VENDA_MANUAL > 0
+
+MUDAR_RECALC_TAB_PREC - Define o comportamento do Recálculo do Valor Unitário dos Itens no processo de MUDAR do Movimento
+> 0. Não Recalcula
+> 1. Recalcula
+
+TP_CALCULAR_TP_FUNCOES - Define o comportamento do Cálculo das regras da Tabela de Preço no momento em que Itens são inseridos via Função "Incluir Itens"
+> 0. Não Calcula
+> 1. Calcula
+
+TABELA_PRECO_POR_ITEM - Define a possibilidade do usuário selecionar uma Tabela de Preço de preço diferente para cada Item do Movimento
+> 0. Não Permite
+> 1. Permite
+
+
+
+
