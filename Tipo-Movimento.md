@@ -386,6 +386,86 @@ TABELA_PRECO_POR_ITEM - Define a possibilidade do usuário selecionar uma Tabela
 > 0. Não Permite
 > 1. Permite
 
+RETIRADA_ITENS_USAR - Define a disponiblidade da Função de Retirar Itens que altera o campo MovItem.QUANT_RETIRADA
+> 0. Não Permite
+> 1. Permite
 
+VENCIMENTO_PRODUTO - Define a visibilidade a Aba Vencimentos
+> 0. Oculta
+> 1. Exibe
 
+LIMPARITENS_IMPORTAR - Define a limpeza dos valores de Atualização de Custo, Conferencia e Retirada no momento em que Itens são inseridos via Função "Incluir Itens"
+> 0. Não Limpa
+> 1. Limpa
 
+COLOCA_VLR_ITEM_ZERADO - Define a possiblidade de atribuir valor manualmente ao campo MovItem.VL_UNITARIO se o preço Calculado do Produto for ZERO
+> 0. Não Permite
+> 1. Permite
+
+PERM_SALVA_MOV_SEM_ITEM - Define a possibilidade de Salvar o Movimento sem Itens Movimento.QT_ITENS = 0
+> 0. Não Permite
+> 1. Permite
+
+PERM_MOV_ITEM_ZERADO - Define a possibilidade de Salvar o Movimento sem valor Movimento.VL_TOTAL_NOTA = 0, bem como o Item MovItem.VL_TOTAL_LIQUIDO = 0
+> 0. Não Permite
+> 1. Permite
+
+TP_DIMINUIR_DESC_VL_ITEM - Define regra de "Omitir Desconto", liquidando os valores de Desconto dos Itens diretamente no Valor Unitário ao Finalizar o Movimento
+> 0. Não Omite
+> 1. Omite
+
+TP_OBRIGATORIO_COMPLEMENTAR - Define a obrigatoriedade de inserir Descrição Complementar no campo MovItem.OBS_COMPLEMENTAR
+> 0. Não Obriga
+> 1. Obriga
+
+TP_NCM_TODOS_ITENS - Define a visibilidade de um campo para Inserir um valor de NCM e aplicar à todos os itens do Movimento
+> 0. Oculta
+> 1. Exibe
+
+TP_ABA_FORNECEDOR - Define a visibilidade da Aba "Fornecedor" na tela de Inserção/Edição do Item
+> 0. Oculta
+> 1. Exibe
+
+TP_ITEM_ORDEM_ALFABETICA - Define regra de Reordenar MovItem.NUM_SEQUENCIAL dos itens de acordo com a ordem Alfabética do MovItem.DESCRICAO ao Salvar
+> 0. Não reordena
+> 1. Reordena
+
+TP_ZERAR_ESTOQUE - Define Regra Específica para o Evento de Salvar o Movimento
+> 0. Ignora
+> 1. Aplica a rega
+
+CADASTRO_VOLUMES - Define a visibilidade da Aba "Volumes" no Movimento
+> 0. Oculta
+> 1. Exibe
+
+TP_USA_FLEX - Define a utilização da Regra Flex de Vendedor para Desconto 
+> 0. Não Utiliza
+> 1. Utiliza
+
+TP_SO_FIN_XML - Define a utilização da Regra de Financeiro de Documento Fiscal Independente
+> 0. Não Utiliza
+> 1. Utiliza
+
+TP_ITEM_COD_BUSCA - Define qual o código deve ser usado para buscar o produto na Venda Direta
+> 0. Código Interno
+> 1. Código de Barras
+> 2. Código do Fabricante
+> 3. Código do Fornecedor
+> 4. Código do Produto
+
+TP_DESAGREGACAO - Define utilização da Regra de Desagregação de Produtos
+> 0. Não Utiliza
+> 1. Utiliza
+
+TP_PONTOS - Define comportamento da Utilização de Pontos no Movimento
+> 0. Não Utiliza
+> 1. Movimento Gera Pontos
+> 2. Movimento Permite Utilizar Pontos
+
+TP_OBRIG_RASTRO - Define a obrigatoriedade de rastro para Itens de Tipos Especificos de Produtos
+> 0. Nenhum tipo é obrigado
+> 1. Produto do tipo Medicamento é obrigado.
+
+TP_AGRUPAR_IMPOSTO_ITEM - Define regra de manipulação de ICMS_ST e IPI ao Duplicar ou Clonar um Movimento
+> 1. Soma o valor dos impostos, Insere junto do MovItem.VL_UNITARIO e ***REMOVE*** ST e IPI (MovItem.VL_TOTAL_BRUTO permanece inalterado)
+> 2. Remove ST e IPI, alterando MovItem.VL_TOTAL_BRUTO
