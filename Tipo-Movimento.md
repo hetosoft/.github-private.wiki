@@ -206,3 +206,66 @@ TP_FUNC3_DET - Define a visibilidade/disponibilidade do campo Movimento.ID_FUNCI
 > 1. Edita (Obrigatório)
 > 2. Invisível
 > 3. Livre (Editável, mas não obrigatório)
+
+TP_VL_PROD_DESCONTO - Define a disponibilidade dos campos Movimento.VL_PROD_DESCONTO e Movimento.PC_PROD_DESCONTO
+> 0. Ambos Desabilitados
+> 1. Ambos Habilitados
+> 2. Apenas Valor Habilitado
+> 3. Apenas % Habilitado
+
+TP_VL_PROD_ACRESCIMO - Define a disponibilidade dos campos Movimento.VL_PROD_ACRESCIMO e Movimento.PC_PROD_ACRESCIMO
+> 0. Ambos Desabilitados
+> 1. Ambos Habilitados
+> 2. Apenas Valor Habilitado
+> 3. Apenas % Habilitado
+
+TP_VL_PROD_SEGURO - Define a disponibilidade dos campos Movimento.VL_PROD_SEGURO e Movimento.PC_PROD_SEGURO
+> 0. Ambos Desabilitados
+> 1. Ambos Habilitados
+> 2. Apenas Valor Habilitado
+> 3. Apenas % Habilitado
+
+TP_VL_PROD_FRETE - Define o valor padrão para o campo Movimento.PAGAMENTO_FRETE
+
+TP_FRETE_VIS - Define a visibilidade/disponibilidade do campo Movimento.PAGAMENTO_FRETE
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+TP_VEICULO_TRANSP_VIS  - Define a visibilidade/disponibilidade do campo Movimento.PAGAMENTO_FRETE
+> 0. Edita
+> 1. Invisível
+
+TP_FRETE_FORA_MOV - Define a regra para levar em consideração o campo Movimento.VL_FRETE para a geração do financeiro do movimento (caso haja).
+> 0. Soma
+> 1. Ignora
+
+VALIDAR_VOLUME_FRETE - Define regra de validação ao finalizar movimento
+> 1. SE Movimento.PAGAMENTO_FRETE in (0, 1, 2, 4, 5) ENTÃO 
+>    - OBRIGA informar MOVIMENTOS_TRANSP_VOL
+>    - ALERTA possíveis itens com o campo Produto.VL_PESO_BRUTO = 0
+
+TP_FRETE_OPCOES - Define valores automáticos para o campo Movimento.VL_FRETE
+> 0. Valor Percentual sobre Movimento.VL_TOTAL_PROD
+> 1. Valor multiplicado pela soma do campo Produto.VL_PESO_BRUTO dos Itens do Movimento
+> 2. Valor Fixo (Sem validações do movimento)
+> 3. Valor Fixo (Só aplicado se o Movimento não atingir um valor mínimo)
+
+VL_FRETE_MENOR_QUE - SE TP_FRETE_OPCOES = 3 ENTÃO Usa o valor como parametro da validação de Valor Mínimo
+
+VL_FRETE_OPCAO - Usa o campo como para parametro de valor para cálculo do frente automático. 
+> SE TP_FRETE_OPCOES = 0 ENTÃO Usa o campo como PERCENTUAL; SENÃO usa como VALOR absoluto.
+
+TP_USAR_PRE_CARGA - Define se o movimento pode ser adicionado à lista de de Movimentos à serem enviados para carga (Movimento.STATUS_PRE_CARGA)
+> 0. Bloqueado
+> 1. Permitido
+
+TP_PERMITIR_CARGA - Define se o movimento pode ser enviados para carga
+> 0. Bloqueado
+> 1. Permitido
+
+TP_CARGA_SO_CONFERIDO - Define a obrigatoriedade do campo Movimento.STATUS_CONFERENCIA_ITENS = 2
+> 0. Não Obriga
+> 1. Obriga
+
+ESPECIE_TRANSP - Define valor padrão ao campo MOVIMENTOS_TRANSP_VOL.ESPECIE_TRANSP ao inserir um novo registro
