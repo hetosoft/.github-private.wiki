@@ -386,7 +386,7 @@ TABELA_PRECO_POR_ITEM - Define a possibilidade do usuário selecionar uma Tabela
 > 0. Não Permite
 > 1. Permite
 
-RETIRADA_ITENS_USAR - Define a disponiblidade da Função de Retirar Itens que altera o campo MovItem.QUANT_RETIRADA
+RETIRADA_ITENS_USAR - Define a disponibilidade da Função de Retirar Itens que altera o campo MovItem.QUANT_RETIRADA
 > 0. Não Permite
 > 1. Permite
 
@@ -432,7 +432,7 @@ TP_ITEM_ORDEM_ALFABETICA - Define regra de Reordenar MovItem.NUM_SEQUENCIAL dos 
 
 TP_ZERAR_ESTOQUE - Define Regra Específica para o Evento de Salvar o Movimento
 > 0. Ignora
-> 1. Aplica a rega
+> 1. Aplica a regra
 
 CADASTRO_VOLUMES - Define a visibilidade da Aba "Volumes" no Movimento
 > 0. Oculta
@@ -469,3 +469,175 @@ TP_OBRIG_RASTRO - Define a obrigatoriedade de rastro para Itens de Tipos Especif
 TP_AGRUPAR_IMPOSTO_ITEM - Define regra de manipulação de ICMS_ST e IPI ao Duplicar ou Clonar um Movimento
 > 1. Soma o valor dos impostos, Insere junto do MovItem.VL_UNITARIO e ***REMOVE*** ST e IPI (MovItem.VL_TOTAL_BRUTO permanece inalterado)
 > 2. Remove ST e IPI, alterando MovItem.VL_TOTAL_BRUTO
+
+CONFERENCIA_ITENS_USAR - Define o comportamento de conferência de produtos
+> 0. Não utiliza
+> 1. Utiliza
+
+CONF_ITENS_QUANT - Define a utilização do campo Quantidade Conferência
+> 0. Não Utiliza
+> 1. Utiliza
+
+CONF_ITENS_OCULTA_QUANT - Define a visibilidade da quantidade do produto na conferência
+> 0. Exibe
+> 1. Oculta
+
+CONF_ITENS_OCULTA_COD - Define a visibilidade do código do produto na conferência
+> 0. Exibe
+> 1. Oculta 
+
+CONF_ITENS_NAOMUDAR - Define a atualização do produto somente se conferido
+> 0. Comportamento normal
+> 1. Atualiza somente se conferido
+
+TP_MUDAR_APOS_CONFERIDO - Define a atualização do produto após a conferência
+> 0. Comportamento normal
+> 1. Atualiza após conferir
+
+CONFERENCIA_ITENS_USAR_OP - Define o comportamento da seleção de usuário após conferência
+> 0. Com senha
+> 1. Sem senha
+
+CONF_ITENS_ENDERECO - Define a visibilidade da Localização e Lote Padrão do Produto
+> 0. Oculta
+> 1. Exibe
+
+CONF_ITENS_VENCIMENTO - Define o comportamento de validação de controle de vencimento
+> 0. Não Valida
+> 1. Valida
+
+ID_TRANSACAO_ESTOQUE - Define id da transação do estoque a ser executada
+
+ID_LOCAL_ESTOQUE_ORIG_PDR - Define o id do local de estoque de Origem padrão
+
+BAIXAR_SEM_ESTOQUE - Define o comportamento de baixa de estoque sem saldo na finalização do movimento
+> 0. Permite
+> 1. Bloqueia
+> 2. Permite somente com liberação
+
+BAIXAR_SEM_ESTOQUE_ITEM - Define o comportamento de baixa de estoque sem saldo na inserção do produto no movimento
+> 0. Permite
+> 1. Bloqueia
+> 2. Permite somente com liberação
+
+BAIXAR_QUANT_PROMOCAO - Define o comportamento de baixa de estoque para produtos em promoção de d
+> 0. Baixa apenas o saldo
+> 1. Baixa o saldo e a quantidade em promoção
+
+TP_LOCAL_ESTOQUE_ORIG_DET - Define o comportamento do campo Local de estoque de origem padrão
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+ESTOQUE_PREVISAO - Define o comportamento de previsão do estoque, não baixa o estoque apenas valida a regra de baixa de estoque
+> 0. Não Utiliza
+> 1. Utiliza
+
+ID_LOCAL_ESTOQUE_DEST_PDR - Define o local de estoque de destino padrão para a transferência
+
+TP_LOCAL_ESTOQUE_DEST_DET - Define o comportamento para o campo local de estoque de destino padrão
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+TP_PERMITIR_MESMA_EMP_EST - Define a possibilidade de utilizar a mesma empresa se locais de estoque forem diferentes
+> 0. Bloqueia
+> 1. Permite
+
+CAMPO_CONVERSAO_QUANT - Define a visibilidade do campo Conversão Quant.
+> 0. Oculta
+> 1. Exibe
+
+CAMPO_QUANT_CONVERSAO_VALORCX - Define a visibilidade do campo Vl. Unitário Cx.
+> 0. Oculta
+> 1. Exibe
+
+CAMPO_UNIDADE_EXTRA - Define a visibilidade do campo Unidade Extra (Apenas internamente)
+> 0. Oculta
+> 1. Exibe
+
+CAMPO_UNIDADE_NFE - Define a visibilidade do campo Unidade NF-e na NF-e se preenchido
+> 0. Oculta
+> 1. Exibe
+
+TP_DIMENSOES_UNIDADE - Habilita campos para fazer o cálculo de volume
+> 0. Mostra
+> 1. Edita
+> 2. Obrigatório
+
+TP_NAO_AGRUPAR_ITEM - Define o comportamento de separar os itens do movimento individualmente 
+> 0. Agrupa
+> 1. Separa
+
+TP_GERARCOMISSAO - Define o comportamento de gerar comissão (Pessoa 1)
+> 0. Não utiliza
+> 1. Utiliza
+
+TP_USAR_REPASSE - Define o comportamento de inserir mais de um vendedor na venda e dividir a comissão
+> 0. Não utiliza
+> 1. Utiliza
+
+TP_COMISSAO_ITEM - Define o tipo de item
+> 0. Produto
+> 1. Serviço 
+> 2. Ambos
+
+TP_COMISSAO_ABA - Define a visibilidade da aba comissão
+> 0. Mostra
+> 1. Invisível
+
+PES_PROD_OPCAO1 - Define a visibilidade do campo Funcionário 1
+> 0. Edita
+> 1. Invisível
+
+PES_PROD_PADRAOV1 - Define a pessoa(vendedor) 1 padrão para o produto
+> 0. Não utiliza
+> 1. Utiliza
+
+PES_PROD_DESC1 - Define a descrição da pessoa(vendedor) 1 vinculado ao produto
+
+PES_PROD_OBRIG1 - Define como obrigatório o vinculo 1
+> 0. Opcional
+> 1. Obrigatório
+
+PES_PROD_OPCAO2 - Define a visibilidade do campo Funcionário 2
+> 0. Edita
+> 1. Invisível
+
+PES_PROD_PADRAOV2 - Define a pessoa(vendedor) 2 padrão para o produto
+> 0. Não utiliza
+> 1. Utiliza
+
+PES_PROD_DESC2 - Define a descrição da pessoa(vendedor) 2 vinculado ao produto
+
+PES_PROD_OBRIG2 - Define como obrigatório o vinculo 2
+> 0. Opcional
+> 1. Obrigatório
+
+PES_SERV_OPCAO1 - Define a visibilidade do campo Funcionário 1
+> 0. Edita
+> 1. Invisível
+
+PES_SERV_PADRAOV1 - Define a pessoa(vendedor) 1 padrão para o serviço
+> 0. Não utiliza
+> 1. Utiliza
+
+PES_SERV_DESC1 - Define a descrição da pessoa(vendedor) 1 vinculado ao serviço
+
+PES_SERV_OBRIG1 - Define como obrigatório o vinculo 1
+> 0. Opcional
+> 1. Obrigatório
+
+PES_SERV_OPCAO2 - Define a visibilidade do campo Funcionário 2
+> 0. Edita
+> 1. Invisível
+
+PES_SERV_PADRAOV2 - Define a pessoa(vendedor) 2 padrão para o serviço
+> 0. Não utiliza
+> 1. Utiliza
+
+PES_SERV_DESC2 - Define a descrição da pessoa(vendedor) 2 vinculado ao serviço
+
+PES_SERV_OBRIG2 - Define como obrigatório o vinculo 2
+> 0. Opcional
+> 1. Obrigatório
