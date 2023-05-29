@@ -641,3 +641,112 @@ PES_SERV_DESC2 - Define a descrição da pessoa(vendedor) 2 vinculado ao serviç
 PES_SERV_OBRIG2 - Define como obrigatório o vinculo 2
 > 0. Opcional
 > 1. Obrigatório
+
+FIN_TP_LANCAMENTO_DET - Define o tipo de lançamento a ser gerado
+> 0. Contas a Receber
+> 1. Contas a Pagar
+> 2. Nenhum
+
+FIN_TP_PARC_GERADAS_DET - Define se as parcelas geradas podem ser editadas
+> 0. Mostra
+> 1. Edita
+
+FINANCEIRO_PREVISAO - Define se o movimento vai ser do tipo previsão
+> 0. Normal
+> 1. Previsão
+
+FIN_TP_DT_EMISSAO - Define o comportamento da data de emissão a ser utilizada no lançamento
+> 0. Nada
+> 1. Emissão
+> 2. E/S
+> 3. Opcional 1
+> 4. Opcional 2
+> 5. Sistema
+
+FIN_TP_DT_VENCIMENTO - Define o comportamento da data de vencimento a ser utilizada no lançamento
+> 0. Nada
+> 1. Emissão
+> 2. E/S
+> 3. Opcional 1
+> 4. Opcional 2
+> 5. Sistema
+
+PREVIA_QUITACAO - Habilita uma aba para preencher a forma de pagamento à ser usada na quitação
+> 0. Nada
+> 1. Obrigatório
+> 2. Opcional
+
+FIN_TP_PARCELA_MANUAL - Habilita a aba manual na aba financeiro para fazer parcela manual
+> 0. Oculta
+> 1. Exibe
+
+FIN_TP_SEMPORTADOR - Valida débitos mesmo se o movimento não gera financeiro com portador
+> 0. Não valida
+> 1. Valida
+
+FIN_NAO_ESTORNA_FINANC - Permite estornar movimento com financeiro executado, sem precisar estonar o financeiro (somente compras/outros)
+> 0. Bloqueia
+> 1. Permite
+
+CONTASPR_EMPRESA_PESSOA - Coloca a empresa emissora como "cliente", e a empresa destino como responsável pela ContaPR (apenas para movimentos que o destino seja empresa ou pessoa vinculada à empresa)
+> 0. Não inverte
+> 1. Inverte
+
+FIN_NAOVALIDATOTAL - Permite Finalizar o Movimento com um Valor do Financeiro diferente do Total do Movimento e mostra uma mensagem de confirmação
+> 0. Bloqueia
+> 1. Permite
+
+TP_MOSTRAR_LIMITE - Mostra o limite, valor usado e saldo disponível abaixo do nome da pessoa no cabeçalho do movimento
+> 0. Oculta
+> 1. Exibe
+
+ID_COND_PAG_PDR - Define a condição de pagamento padrão
+
+TP_COND_PAG_DET - Define o comportamento do campo condição de pagamento 
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+ID_PORTADOR_PDR - Define o id do portador padrão
+
+TP_PORTADOR_DET - Define o comportamento do campo portador 
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+FIN_ID_TIPO_DOCUMENTO_PDR - Define o tipo de documento padrão
+
+ID_TIPO_CONTAS_PR - Define o tipo de conta padrão
+
+FIN_TP_RATEIO - Define a visibilidade do rateio
+> 0. Mostra
+> 1. Edita
+> 2. Invisível
+
+FIN_ID_PLANO_CONTA_PDR - Define um plano de contas padrão para o rateio
+
+FIN_ID_CENTRO_CUSTO_PDR - Define um centro de custo padrão para o rateio
+
+TP_NAOPADRAOPESSOA_POR_COND - Não busca o padrão de pessoa para o movimento
+> 0. Buscar
+> 1. Não Busca
+
+TP_AGRUPAR_POR_COND - Agrupa o financeiro pelo padrão do tipo de movimento 
+> 0. Não Agrupa
+> 1. Agrupa
+
+TP_AGRUPAR_CONTASPR_ORIGINAL - Agrupa o financeiro pela condição de pagamento/portador e ContasPR original
+> 0. Não Agrupa
+> 1. Agrupa
+
+CANCELAR_CONTASPR_AGRUPADOS - Define o comportamento de cancelar as ContasPR dos movimentos agrupados
+> 0. Não cancela
+> 1. Cancela
+
+NAO_AGRUPAR_MOV_FIN_EXE - Define o comportamento de não agrupa se o movimento teve o financeiro executado
+> 0. Agrupa
+> 1. Não Agrupa
+
+NAO_AGRUPAR_MOV_CON_QUI - Define o comportamento de não agrupa se o movimento teve conta quitada
+> 0. Agrupa
+> 1. Não Agrupa
