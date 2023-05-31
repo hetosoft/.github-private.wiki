@@ -229,9 +229,9 @@ TP_VL_PROD_FRETE - Define o valor padrão para o campo Movimento.PAGAMENTO_FRETE
 > 0. Emitente
 > 1. Destinatário
 > 2. Terceiros
-> 4. Próprio Emit.
-> 5. Próprio Dest.
 > 3. Sem frete
+> . Próprio Emit.
+> . Próprio Dest.
 
 TP_FRETE_VIS - Define a visibilidade/disponibilidade do campo Movimento.PAGAMENTO_FRETE
 > 0. Mostra
