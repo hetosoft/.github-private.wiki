@@ -226,7 +226,6 @@ TP_VL_PROD_SEGURO - Define a disponibilidade dos campos Movimento.VL_PROD_SEGURO
 > 3. Apenas % Habilitado
 
 TP_VL_PROD_FRETE - Define o valor padrão para o campo Movimento.PAGAMENTO_FRETE
-> -1.
 > 0. Emitente
 > 1. Destinatário
 > 2. Terceiros
