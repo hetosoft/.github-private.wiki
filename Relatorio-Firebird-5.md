@@ -114,7 +114,7 @@ O problema parece não ocorrer com o adaptador de SQL Server, uma vez que pontos
 
 3)  `TDalPDV.SqlBuscarContasPRPesAbertasEVencidasSRV(const FormSelf: TForm; IdPessoa: Double): OleVariant`
 
-        ```sql
+       ```sql
         SELECT DISTINCT                             
           PES.ID_PESSOA,                             
           PES.PERMITIR_PORTADOR,                     
@@ -125,7 +125,7 @@ O problema parece não ocorrer com o adaptador de SQL Server, uma vez que pontos
           CPR.TP_STATUS_SPC,                         
           CPR.PORTADOR_IMPRESSO,
           -- [...]
-        ```
+       ```
 4)  `TDalPDV.SqlBuscarContasPRNaoRecebidas(const FormSelf: TForm; IdPessoas: Double; IdMovimento: Double): OleVariant;`
     -   Em uma das querys Utilizadas há um `SUM()` de um campo `NUMERIC` sem `CAST` explicito
 
