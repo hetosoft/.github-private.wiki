@@ -16,7 +16,7 @@ SELECT SUM(PRECO_VENDA_1) SOMA FROM PRODUTOS;
 
 Resultado:  
 |  SOMA (DECIMAL(38,5))  |
-|------------------------|
+|:----------------------:|
 |    21347806.81340      |
 
 #### Retorno Firebird 3.0
@@ -26,9 +26,9 @@ SELECT SUM(PRECO_VENDA_1) SOMA FROM PRODUTOS
 ```
 
 Resultado:
-|   SOMA (NUMBER(18,5))  |
-|------------------------|
-|    21347806.81340      |
+|   SOMA (NUMERIC(18,5))  |
+|:-----------------------:|
+|     21347806.81340      |
 
 
 #### Retorno do Firebird 5.0
@@ -38,9 +38,9 @@ SELECT SUM(PRECO_VENDA_1) SOMA FROM PRODUTOS
 ```
 
 Resultado: 
-|   SOMA (NUMBER(38,5))  |
-|------------------------|
-|    21347806.81340      |
+|   SOMA (NUMERIC(38,5))  |
+|:-----------------------:|
+|     21347806.81340      |
 
 
 Essa situação não é problemática por si só, no entanto o adaptador Firebird da biblioteca `Firedac` do Delphi 10.4 não está preparada para lidar com o tipo de dados retorno, sendo assim uma exceção é lançada sempre que o Firebird 5.0 retorna uma soma ou algum resultado de função agregadora que retorne de maneira similar (ex: `AVG()`)
