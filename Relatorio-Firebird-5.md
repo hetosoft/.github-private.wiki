@@ -38,7 +38,7 @@ SELECT SUM(PRECO_VENDA_1) SOMA FROM PRODUTOS
 ```
 
 Resultado: 
-|   SOMA (NUMBER(18,5))  |
+|   SOMA (NUMBER(38,5))  |
 |------------------------|
 |    21347806.81340      |
 
