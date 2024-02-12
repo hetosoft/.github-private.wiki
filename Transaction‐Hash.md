@@ -123,3 +123,43 @@ O mesmo conceito foi aplicado a alguns endpoints do `SolNET_Pagamentos`.
   2. O `{accountId}`
   3. `WithdrawRequest.WithdrawInfo.InstantPayment.Recipient.PspId`
   4. `WithdrawRequest.WithdrawInfo.InstantPayment.Recipient.TaxIdentifier.TaxId`
+
+----------------------------------------------------------------------
+
+## Hetosoft
+
+### PagamentoController
+
+- GetDetalhesPagamento  (*"api/Pagamento/{transactionId}"*)
+
+  O cálculo da Hash é feito com base na concatenação do método http em letra minúscula, seguido do endpoint da requisição, utilizando dois pontos (:) como separador.
+
+- GerarPagamento (*"api/Pagamento"*)
+
+   O cálculo da Hash é feito com base na concatenação do valor inteiro de `HetoGerarQRcode.ValorPix` com `HetoGerarQRCode.IdPessoa`
+
+- EstornarTransacao (*"api/Pagamento/Estornar"*)
+
+  O cálculo da Hash é feita com base na concatenação do método http em letra minúscula, seguido do endpoint da requisição, utilizando dois pontos (:) como separador.
+
+### TransacoesController
+
+- Get (*"api/Transacoes/{clienteId}"*)
+
+    O cálculo da Hash é feita com base na concatenação da datafim  + {accountId} + dataInicio. As datas são fornecidas como parâmetros de Query 
+
+- GetTransactionById (*"api/Transacoes/{clienteId}/GetTransactionById/{transactionId}"*)
+
+    O cálculo da Hash é feita com base na concatenação do método http em letra minúscula, seguido do endpoint da requisição, utilizando dois pontos (:) como separador.
+
+### ClienteController
+
+- Update (*"api/Cliente"*)
+  
+   O cálculo da Hash é feita com base na concatenação do método http em letra minúscula, dois pontos (:) como separador , seguido do endpoint da requisição, arroba (@) como separador, `Clientes.Taxa` e o resultado da multiplicação do `Clientes.ValorMaximo` com `Clientes.ValorMinimo`.
+
+- AtualizarSenha (*"api/Cliente/AtualizarSenha?cnpj={cnpj}&senha={senha}"*)
+
+    O cálculo da Hash é feita com base na concatenação do método http em letra minúscula, seguido do endpoint da requisição, utilizando dois pontos (:) como separador.
+
+    Ex: `put:/api/Cliente/AtualizarSenha?cnpj={cnpj}&senha={senha}`
