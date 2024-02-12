@@ -98,8 +98,28 @@ O mesmo conceito foi aplicado a alguns endpoints do `SolNET_Pagamentos`.
 - QueryWithdrawTransactio ("/v1/accounts/withdraw/{transactionId}")
   
   
-  O cálculo da Hash dessa transação é feita com base na concatenação do método http em letra minúscula, seguido do endpoint da requisição, utilizando dois pontos (:) como separador.
+  O cálculo da Hash é feita com base na concatenação do método http em letra minúscula, seguido do endpoint da requisição, utilizando dois pontos (:) como separador.
 
   Ex: `get:/v1/accounts/withdraw/{transactionId}`
 
 - RequestWithdraw (*"/v1/accounts/{accountId}/withdraw"*)
+
+  O cálculo da Hash é baseado na concatenação dos seguintes campos:
+
+  1. O valor inteiro do `WithdrawRequest.TotalAmount` **E** `{accountId}`, **E**
+  2. E se for `BankTransfer`, 
+
+    `WithdrawRequest.BankTransfer.BankDestination` **E**  `WithdrawRequest.BankTransfer.BranchDestination` **E** `WithdrawRequest.BankTransfer.AccountDestination` **OU**
+  
+  3. Se for `Boleto`
+ 
+    `WithdrawRequest.Boleto.Barcode` **OU** `WithdrawRequest.TypeableLine`
+
+  4. Se for `InstantPayment`, deverá incluir `WithdrawRequest.WithdrawInfo.InstantPayment.Recipient.PspId` **E** `WithdrawRequest.WithdrawInfo.InstantPayment.Recipient.TaxIdentifier.TaxId`
+
+  Como só trabalhamos com o Cashout via pix, a nossa hash é calculada com base nos seguintes parâmetros:
+
+  1. O valor inteiro do `WithdrawRequest.TotalAmount`
+  2. O `{accountId}`
+  3. `WithdrawRequest.WithdrawInfo.InstantPayment.Recipient.PspId`
+  4. `WithdrawRequest.WithdrawInfo.InstantPayment.Recipient.TaxIdentifier.TaxId`
