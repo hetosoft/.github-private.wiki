@@ -53,3 +53,53 @@ O mesmo conceito foi aplicado a alguns endpoints do `SolNET_Pagamentos`.
   O cálculo da Hash dessa transação é feita com base na concatenação do método http em letra minúscula, seguido do endpoint da requisição, utilizando dois pontos (:) como separador.
   
   Ex: `delete:/v1/accounts/1CDD2D73-E641-8CF6-51AC-065F01CD7422/email@example.com`
+
+### Payment (`PagamentoController`)
+
+- GetPaymentResponse (*"/v1/payments/{transactionId}"*)
+
+   O cálculo da Hash dessa transação é feita com base na concatenação do método http em letra minúscula, seguido do endpoint da requisição, utilizando dois pontos (:) como separador.
+
+  Ex: `get:/v1/payments/{transactionId}`
+
+
+- InsertPayment (*"/v1/payments"*)
+
+  O cálculo da Hash é efetuado pela concatenação dos seguintes campos
+  
+  1. `PaymentRequest.Sender.Account.Branch` **E** `PaymentRequest.Sender.Account.Account **OU** PaymentRequest.Sender.Account.AccountId **OU**;
+  2. `PaymentRequest.Sender.Account.Client.TaxIdentifier.TaxId` **OU**;
+  3. 
+    
+    **Se for um tipo de transação MobilePhone**: `PaymentRequest.PaymentInfo.MobilePayment.MobilePhone.PhoneNumber` **E** `PaymentRequest.PaymentInfo.MobilePayment.TaxIdentifier.TaxId`.
+
+    **Se for um tipo de transação CreditCard**: `PaymentRequest.PaymentInfo.CreditCard.CreditCardToken`.
+
+    **Se for um tipo de transação InstantPayment**: `PaymentRequest.PaymentInfo.InstantPayment.Alias`.
+  
+  4. **E** valor inteiro do `PaymentRequest.TotalAmount`
+  5. **E** `PaymentRequest.Recipients.Account.Branch` **E** `PaymentRequest.Recipients.Account.Account` **OU** `PaymentRequest.Recipients.Account.AccountId` **OU** `PaymentRequest.Recipients.Account.MobilePhone.PhoneNumber`.
+  6. **E** o valor inteiro do  `PaymentRequest.Recipients.Amount`.
+
+  Como só trabalhamos com pagamento via pix, a nossa hash é calculada com base nos seguintes parâmetros:
+
+  1. `PaymentRequest.PaymentInfo.InstantPayment.Alias`
+  2. O valor inteiro de `PaymentRequest.TotalAmount`
+  3. `PaymentRequest.Recipients[0].Account.AccountId` 
+  4. O valor inteiro de `PaymentRequest.Recipients[0].Account.Amount`
+
+
+- RefundTransaction (*"/v1/accounts/{accountId}/instant-payments/{transactionId}/returns"*)
+
+  O cálculo da Hash é efetuado pela concatenação dos seguintes valores: valor inteiro do `PaymentRefundRequest.Amount` + accountId + transactionid + `PaymentRefundRequest.ReturnReasonCode`
+
+### Withdraw (`CashoutController`)
+
+- QueryWithdrawTransactio ("/v1/accounts/withdraw/{transactionId}")
+  
+  
+  O cálculo da Hash dessa transação é feita com base na concatenação do método http em letra minúscula, seguido do endpoint da requisição, utilizando dois pontos (:) como separador.
+
+  Ex: `get:/v1/accounts/withdraw/{transactionId}`
+
+- RequestWithdraw (*"/v1/accounts/{accountId}/withdraw"*)
