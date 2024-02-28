@@ -70,7 +70,7 @@ Seleciona o status das contas que devem ser convertidas. É necessário marcar a
 ### `Associar consumidor padrão a contas`  
 - Em alguns sistemas, seja por diferença de estrutura ou por falta de integridade de dados, uma ou mais contas podem não estar associada a uma pessoa. É possível, nesses casos, adicionar a pessoa da conta um `Consumidor Padrão`.  
 >[!NOTE]  
-> Para utilizar essa essa configuração, é necesário registrar uma pessoa no SOL.NET como consumidor Padrão  
+> Para utilizar essa essa configuração, é necessário registrar uma pessoa no SOL.NET como consumidor Padrão  
   
 ## Entidades Comuns  
 - `Tipo Documento`  
@@ -87,7 +87,7 @@ Seleciona o status das contas que devem ser convertidas. É necessário marcar a
     - Dependências:  
         - [Pessoas](./Pessoas.md)  
         - `Centro Custo` (Pode variar)  
-        - `Tipo docuemnto` (Se houver)  
+        - `Tipo documento` (Se houver)  
         - `Portadores` (Se houver)  
 - `Controle Financeiro`  
     - Tabela: `CONTROLE_FINANCEIRO`  
