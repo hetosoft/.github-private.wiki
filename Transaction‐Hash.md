@@ -1,3 +1,5 @@
+[Documentação da API Matera](https://doc-api.matera.com/mp_server.html#operation/getBalanceByAccountIdV2)
+
 # Transaction-Hash
 
 Para aumentar a segurança da API, a Matera pede no cabeçalho de cada requisição uma Transaction-Hash, calculada com base em certos parâmetros que variam de acordo com o endpoint e requisição a eles feita. A hash é calculada com o algorítimo HMACSHA256 utilizando como secret-key um valor fornecido somente ao cliente para assinar a hash.
